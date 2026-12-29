@@ -9,7 +9,7 @@
 When starting a :class:`service<service.YellowService>`, Yellowbox waits for the
 full initialization of the underlying service (usually docker containers). It
 does so by polling a function specific for that service. For example, in case
-of :class:`~extras.redis.RedisService`, Yellowbox attempts to connect to the new
+of ``RedisService``, Yellowbox attempts to connect to the new
 Redis server, and :meth:`~subclasses.ContainerService.start` finishes when it
 connects successfully.
 

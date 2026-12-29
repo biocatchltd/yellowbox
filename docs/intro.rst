@@ -8,9 +8,9 @@ database, a postgresql database, and an HTTP server. You can use yellowbox to se
 .. code-block::
 
     from yellowbox import docker_client
-    from yellowbox.extras.redis import RedisService
-    from yellowbox.extras.postgresql import PostgreSQLService
-    from yellowbox.extras.webserver import WebServer
+    from yellowbox_redis import RedisService
+    from yellowbox_postgresql import PostgreSQLService
+    from yellowbox_webserver import WebServer
 
     from starlette.responses import PlainTextResponse
 
@@ -18,7 +18,7 @@ database, a postgresql database, and an HTTP server. You can use yellowbox to se
     with docker_client() as client,\  # get a client to interface with docker
         RedisService.run(client) as redis,\  # start a redis docker container
         PostgreSQLService.run(client) as postgres,\  # start a postgresql docker container
-        Webserver("math-service").start() as math_server:  # start a local HTTP server
+        WebServer("math-service").start() as math_server:  # start a local HTTP server
 
         # Add a constant route to the webserver
         math_server.add_http_route('GET', '/api/v1/pi', PlainTextResponse("3.1415"))
@@ -38,9 +38,9 @@ Yellowbox can be used seamlessly with `pytest <https://docs.pytest.org/>`_ fixtu
     from pytest import fixture
 
     from yellowbox import docker_client as _docker_client
-    from yellowbox.extras.redis import RedisService
-    from yellowbox.extras.postgresql import PostgreSQLService
-    from yellowbox.extras.webserver import WebServer
+    from yellowbox_redis import RedisService
+    from yellowbox_postgresql import PostgreSQLService
+    from yellowbox_webserver import WebServer
 
     from starlette.responses import PlainTextResponse
 
@@ -58,7 +58,7 @@ Yellowbox can be used seamlessly with `pytest <https://docs.pytest.org/>`_ fixtu
 
     @fixture(scope='session')
     def math_server():
-        with Webserver("math-service").start() as math_server:
+        with WebServer("math-service").start() as math_server:
             math_server.add_http_route('GET', '/api/v1/pi', PlainTextResponse("3.1415"))
             yield math_server
 
@@ -72,7 +72,7 @@ Yellowbox can be used seamlessly with `pytest <https://docs.pytest.org/>`_ fixtu
 
     # you can now use the "app" fixture in your tests and get a fully-functional application
 
-Yellowbox comes with built-in services for many popular infras, such as PostgreSQL, Redis, and RabbitMQ, and also has a
+Yellowbox has :ref:`services <extras>` for many popular infras, such as PostgreSQL, Redis, and RabbitMQ, and also has a
 comprehensive, easy-to-use library to :ref:`create your own services <Create-your-own-Yellow-service>` for
 whatever your app needs.
 

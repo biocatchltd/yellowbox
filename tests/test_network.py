@@ -1,9 +1,9 @@
 from docker import DockerClient
 from docker.models.containers import Container
+from yellowbox_redis import REDIS_DEFAULT_PORT, RedisService
 
 from yellowbox import connect, temp_network
 from yellowbox.containers import get_aliases
-from yellowbox.extras.redis import REDIS_DEFAULT_PORT, RedisService
 from yellowbox.utils import DOCKER_EXPOSE_HOST, docker_host_name
 
 
