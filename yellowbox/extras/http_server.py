@@ -25,7 +25,7 @@ class RoutedHandler(NamedTuple):
     method: str
     name: str
     route: Pattern[str] | str
-    callback: Callable[[RouterHTTPRequestHandler], None]
+    callback: Callable[["RouterHTTPRequestHandler"], None]
 
     def route_match(self, path: str):
         if isinstance(self.route, str):

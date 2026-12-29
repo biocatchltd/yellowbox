@@ -2,12 +2,14 @@
 ## NEXT
 ### Removed
 * removed the aerospike, azure_storage, fake_gcs, kafka, logstash, mssql, postgresql, rabbit_mq, redis, vault, and webserver modules from `yellowbox.extras`. They are now in their own packages, for example `yellowbox.extras.redis` is now `yellowbox_redis`. See the docs for the full list
-* dropped support for python 3.10, 3.11, 3.12, and 3.13
+* dropped support for python 3.10
 ### Changed
-* the extras now install the new packages, for example `yellowbox[redis]` installs `yellowbox-redis`
+* the extras now install the new packages, for example `yellowbox[redis]` installs `yellowbox-redis`. Except for `kafka`, they require python 3.14 and install nothing on older versions
 * the `kafka` extra now installs `yellowbox-kraft`, use its `KraftService` instead of `KafkaService`
 ### Added
 * `logstash` extra
+### Fixed
+* `yellowbox.extras.http_server` can be imported again on python 3.11, 3.12, and 3.13
 ### Internal
 * remove flakeyness around image building by building images with unique names
 ## 0.11.2

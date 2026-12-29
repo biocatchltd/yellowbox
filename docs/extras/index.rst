@@ -8,6 +8,9 @@ Yellowbox Extras
 
 These services are in their own packages. Installing the extra (``pip install yellowbox[redis]``) installs the package.
 
+The packages require Python 3.14 or later, except for ``yellowbox-kraft``. On older versions, the other extras install
+nothing.
+
 .. list-table::
     :header-rows: 1
 
