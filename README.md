@@ -9,11 +9,13 @@ Yellowbox makes it easy to run docker containers as part of black box tests.
 
 ---
 ## Examples
-Say you want to run a blackbox test on a service that depends on a redis server.
+Say you want to run a blackbox test on a service that depends on a redis server. First, install Yellowbox with the
+service you need, `pip install yellowbox[redis]`. See the
+[full list of services](https://yellowbox.readthedocs.io/en/latest/extras/index.html).
 
 ```python
 from yellowbox.clients import docker_client
-from yellowbox.extras import RedisService
+from yellowbox_redis import RedisService
 
 
 def test_black_box():

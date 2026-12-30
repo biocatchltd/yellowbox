@@ -54,6 +54,22 @@ release = yellowbox.__version__ or "master"
 
 
 # Resolve function for the linkcode extension.
+# services that moved to their own packages, their docs pages are still here but their source is not
+MOVED_MODULES = {
+    "extras.aerospike",
+    "extras.azure_storage",
+    "extras.fake_gcs",
+    "extras.kafka",
+    "extras.logstash",
+    "extras.mssql",
+    "extras.postgresql",
+    "extras.rabbit_mq",
+    "extras.redis",
+    "extras.vault",
+    "extras.webserver",
+}
+
+
 def linkcode_resolve(domain, info):
     def find_var_lines(parent_source, parent_start_lineno, var_name):
         class_body = ast.parse("".join(parent_source)).body[0].body
@@ -97,7 +113,7 @@ def linkcode_resolve(domain, info):
             source, lineno = find_var_lines(source, lineno, item)
         return fn, lineno, lineno + len(source) - 1
 
-    if domain != "py" or not info["module"]:
+    if domain != "py" or not info["module"] or info["module"] in MOVED_MODULES:
         return None
     try:
         fn, lineno, endno = find_source()

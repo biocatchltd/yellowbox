@@ -3,12 +3,11 @@ from asyncio import get_running_loop
 from collections.abc import AsyncIterator, Iterator, Sequence
 from contextlib import asynccontextmanager, contextmanager, nullcontext
 from functools import partial
-from typing import ContextManager, TypeVar
+from typing import ContextManager, Self, TypeVar
 
 from docker import DockerClient
 from docker.models.containers import Container
 from docker.models.networks import Network
-from typing_extensions import Self
 
 import yellowbox.networks as networks_mod
 from yellowbox.containers import _DEFAULT_TIMEOUT, get_aliases, is_alive, is_removed

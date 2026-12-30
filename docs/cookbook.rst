@@ -21,8 +21,8 @@ your own. Let's for example create an Aerospike service. We'll use the `official
 
 .. note::
 
-    Since this section was written, :mod:`official support <extras.aerospike>` for aerospike was added. However this guide
-    still serves as a useful example for any service you'd like to add.
+    Since this section was written, `official support <https://pypi.org/project/yellowbox-aerospike/>`_ for aerospike was
+    added. However this guide still serves as a useful example for any service you'd like to add.
 
 Since the Aerospike service is a single container, we'll use the :class:`~subclasses.SingleContainerService` superclass.
 We'll also include the :class:`~subclasses.RunMixin` mixin, which will allow us to run the service like a context
@@ -321,8 +321,8 @@ Now the rabbitMQ service will be started in parallel with the redis service.
 Creating an HTTP/Websocket service as a class
 --------------------------------------------------
 
-The :class:`yellowbox.extras.webserver.Webserver` class is a feature-complete HTTP/Websocket service. It can be used to
-mock HTTP/Websocket dependencies to great effect by itself, but sometimes it's more convenient to subclass it to treat
+The ``WebServer`` class of the `yellowbox-webserver <https://pypi.org/project/yellowbox-webserver/>`_ package is
+a feature-complete HTTP/Websocket service. It can be used to mock HTTP/Websocket dependencies to great effect by itself, but sometimes it's more convenient to subclass it to treat
 your mocked server as a specialized class.
 
 Consider for example a case where your application requires a connection to an HTTP server with an endpoint
@@ -342,17 +342,17 @@ Consider for example a case where your application requires a connection to an H
     }
 
 Suppose we want to be able to easily change the response per test. We can implement this easily enough by combining
-pytest fixtures and the ``Webserver`` class.
+pytest fixtures and the ``WebServer`` class.
 
 .. code-block::
 
     import pytest
     from starlette.responses import JSONResponse, Response
-    from yellowbox.extras.webserver import Webserver, http_endpoint
+    from yellowbox_webserver import WebServer, http_endpoint
 
     @pytest.fixture(scope='session')
     def user_service():
-        with Webserver('user_service').start() as service:
+        with WebServer('user_service').start() as service:
             yield service
 
     @pytest.fixture(scope='session', autouse=True)
@@ -380,14 +380,14 @@ second, we already needed to repeat the schema of the response every time we wan
 and will only get more complicated as our api gets more structured (what happens when we want to bundle user
 permissions to our API?).
 
-we can overcome both of these issues by using the ``Webserver`` class as a base class, and then subclassing it to create
+we can overcome both of these issues by using the ``WebServer`` class as a base class, and then subclassing it to create
 a specialized class to handle our users.
 
 .. code-block::
 
-    from yellowbox.extras.webserver import Webserver
+    from yellowbox_webserver import WebServer
 
-    class UserServer(Webserver):
+    class UserServer(WebServer):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
             self.users = ['user1', 'user2', 'user3']
@@ -440,9 +440,9 @@ declaration of routes that use self as a closure var may seem bulky to some. We 
     import pytest
     from unittest.mock import patch
     from starlette.responses import Response
-    from yellowbox.extras.webserver import Webserver, class_http_endpoint
+    from yellowbox_webserver import WebServer, class_http_endpoint
 
-    class UserServer(Webserver):
+    class UserServer(WebServer):
         users = ['user1', 'user2', 'user3']
 
         @class_http_endpoint('GET', '/api/v1/users')

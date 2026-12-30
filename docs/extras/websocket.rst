@@ -9,7 +9,7 @@
 An HTTP :class:`~service.YellowService` used to easily mock and test websocket connections.
 
 .. deprecated:: 0.6.6
-    Use :class:`~extras.http_server.webserver` instead.
+    Use the `yellowbox-webserver <https://pypi.org/project/yellowbox-webserver/>`_ package instead.
 
 .. note::
 
